@@ -1,0 +1,133 @@
+--
+--CREATE TABLE ls_project_type (
+--    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+--    project_type VARCHAR(100) NOT NULL,
+--    `desc` VARCHAR(255),
+--    created_on DATETIME DEFAULT CURRENT_TIMESTAMP,
+--    status TINYINT DEFAULT 1
+--);
+--
+--
+--
+---- Insert default Admin role if it doesn't exist
+--INSERT INTO ls_roles (role_name, role_description, created_on, status)
+--SELECT 'Admin', 'Administrator role with full access', NOW(), 1
+--WHERE NOT EXISTS (SELECT 1 FROM ls_roles WHERE role_name = 'Admin');
+--
+---- Default Lead Channel Sources
+--INSERT INTO ls_lead_channel_source (channel_source, created_on, status)
+--SELECT 'Online', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_channel_source WHERE channel_source = 'Online');
+--INSERT INTO ls_lead_channel_source (channel_source, created_on, status)
+--SELECT 'Offline', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_channel_source WHERE channel_source = 'Offline');
+--INSERT INTO ls_lead_channel_source (channel_source, created_on, status)
+--SELECT 'Referral', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_channel_source WHERE channel_source = 'Referral');
+--
+---- Default Lead Source Names
+--INSERT INTO ls_lead_sourse_name (sourse_name, sourse_details, created_on, status)
+--SELECT 'Website', 'Leads from company website', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_sourse_name WHERE sourse_name = 'Website');
+--INSERT INTO ls_lead_sourse_name (sourse_name, sourse_details, created_on, status)
+--SELECT 'Facebook', 'Leads from Facebook ads', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_sourse_name WHERE sourse_name = 'Facebook');
+--INSERT INTO ls_lead_sourse_name (sourse_name, sourse_details, created_on, status)
+--SELECT 'Google Ads', 'Leads from Google advertising', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_sourse_name WHERE sourse_name = 'Google Ads');
+--
+---- Default Lead Statuses
+--INSERT INTO ls_lead_statuses (lead_statuse, lead_desc, created_on, status)
+--SELECT 'New', 'Newly created lead', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_statuses WHERE lead_statuse = 'New');
+--INSERT INTO ls_lead_statuses (lead_statuse, lead_desc, created_on, status)
+--SELECT 'Contacted', 'Lead has been contacted', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_statuses WHERE lead_statuse = 'Contacted');
+--INSERT INTO ls_lead_statuses (lead_statuse, lead_desc, created_on, status)
+--SELECT 'Qualified', 'Lead is qualified', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_statuses WHERE lead_statuse = 'Qualified');
+--INSERT INTO ls_lead_statuses (lead_statuse, lead_desc, created_on, status)
+--SELECT 'Converted', 'Lead converted to customer', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_statuses WHERE lead_statuse = 'Converted');
+--INSERT INTO ls_lead_statuses (lead_statuse, lead_desc, created_on, status)
+--SELECT 'Lost', 'Lead is lost', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_statuses WHERE lead_statuse = 'Lost');
+--
+---- Default Site Visit Statuses
+--INSERT INTO ls_lead_site_visit_status (site_visit_status, site_visit_status_desc, created_on, status)
+--SELECT 'Scheduled', 'Site visit is scheduled', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_site_visit_status WHERE site_visit_status = 'Scheduled');
+--INSERT INTO ls_lead_site_visit_status (site_visit_status, site_visit_status_desc, created_on, status)
+--SELECT 'Completed', 'Site visit completed', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_site_visit_status WHERE site_visit_status = 'Completed');
+--INSERT INTO ls_lead_site_visit_status (site_visit_status, site_visit_status_desc, created_on, status)
+--SELECT 'Cancelled', 'Site visit cancelled', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_site_visit_status WHERE site_visit_status = 'Cancelled');
+--INSERT INTO ls_lead_site_visit_status (site_visit_status, site_visit_status_desc, created_on, status)
+--SELECT 'Rescheduled', 'Site visit rescheduled', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_site_visit_status WHERE site_visit_status = 'Rescheduled');
+--
+---- Default Task Priorities
+--INSERT INTO ls_lead_task_priority (task_priority, task_priority_desc, created_on, status)
+--SELECT 'High', 'High priority task', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_task_priority WHERE task_priority = 'High');
+--INSERT INTO ls_lead_task_priority (task_priority, task_priority_desc, created_on, status)
+--SELECT 'Medium', 'Medium priority task', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_task_priority WHERE task_priority = 'Medium');
+--INSERT INTO ls_lead_task_priority (task_priority, task_priority_desc, created_on, status)
+--SELECT 'Low', 'Low priority task', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_lead_task_priority WHERE task_priority = 'Low');
+--
+---- Default Project Types
+--INSERT INTO ls_project_type (project_type, `desc`, created_on, status)
+--SELECT 'Residential', 'Residential projects', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_type WHERE project_type = 'Residential');
+--INSERT INTO ls_project_type (project_type, `desc`, created_on, status)
+--SELECT 'Commercial', 'Commercial projects', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_type WHERE project_type = 'Commercial');
+--INSERT INTO ls_project_type (project_type, `desc`, created_on, status)
+--SELECT 'Mixed Use', 'Mixed use projects', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_type WHERE project_type = 'Mixed Use');
+--
+---- Default Project Statuses
+--INSERT INTO ls_project_status (project_status, `desc`, created_on, status)
+--SELECT 'Under Construction', 'Project under construction', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_status WHERE project_status = 'Under Construction');
+--INSERT INTO ls_project_status (project_status, `desc`, created_on, status)
+--SELECT 'Ready to Move', 'Project ready for possession', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_status WHERE project_status = 'Ready to Move');
+--INSERT INTO ls_project_status (project_status, `desc`, created_on, status)
+--SELECT 'Pre-Launch', 'Project in pre-launch phase', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_status WHERE project_status = 'Pre-Launch');
+--
+---- Default Unit Types
+--INSERT INTO ls_project_unit_type (unit_type, `desc`, created_on, status)
+--SELECT '1 BHK', 'One bedroom apartment', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_unit_type WHERE unit_type = '1 BHK');
+--INSERT INTO ls_project_unit_type (unit_type, `desc`, created_on, status)
+--SELECT '2 BHK', 'Two bedroom apartment', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_unit_type WHERE unit_type = '2 BHK');
+--INSERT INTO ls_project_unit_type (unit_type, `desc`, created_on, status)
+--SELECT '3 BHK', 'Three bedroom apartment', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_unit_type WHERE unit_type = '3 BHK');
+--INSERT INTO ls_project_unit_type (unit_type, `desc`, created_on, status)
+--SELECT '4 BHK', 'Four bedroom apartment', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_unit_type WHERE unit_type = '4 BHK');
+--
+---- Default Inventory Statuses
+--INSERT INTO ls_project_inventory_status (inventory_status, `desc`, created_on, status)
+--SELECT 'Available', 'Unit is available for sale', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_inventory_status WHERE inventory_status = 'Available');
+--INSERT INTO ls_project_inventory_status (inventory_status, `desc`, created_on, status)
+--SELECT 'Booked', 'Unit is booked', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_inventory_status WHERE inventory_status = 'Booked');
+--INSERT INTO ls_project_inventory_status (inventory_status, `desc`, created_on, status)
+--SELECT 'Sold', 'Unit is sold', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_inventory_status WHERE inventory_status = 'Sold');
+--INSERT INTO ls_project_inventory_status (inventory_status, `desc`, created_on, status)
+--SELECT 'Blocked', 'Unit is blocked', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_project_inventory_status WHERE inventory_status = 'Blocked');
+--
+---- Default Booking Statuses
+--INSERT INTO ls_booking_status (booking_status, `desc`, created_on, status)
+--SELECT 'Pending', 'Booking is pending', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_booking_status WHERE booking_status = 'Pending');
+--INSERT INTO ls_booking_status (booking_status, `desc`, created_on, status)
+--SELECT 'Confirmed', 'Booking is confirmed', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_booking_status WHERE booking_status = 'Confirmed');
+--INSERT INTO ls_booking_status (booking_status, `desc`, created_on, status)
+--SELECT 'Cancelled', 'Booking is cancelled', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_booking_status WHERE booking_status = 'Cancelled');
+--
+---- Default Agreement Statuses
+--INSERT INTO ls_booking_agreement_status (booking_agreement_status, `desc`, created_on, status)
+--SELECT 'Draft', 'Agreement in draft', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_booking_agreement_status WHERE booking_agreement_status = 'Draft');
+--INSERT INTO ls_booking_agreement_status (booking_agreement_status, `desc`, created_on, status)
+--SELECT 'Sent', 'Agreement sent to customer', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_booking_agreement_status WHERE booking_agreement_status = 'Sent');
+--INSERT INTO ls_booking_agreement_status (booking_agreement_status, `desc`, created_on, status)
+--SELECT 'Signed', 'Agreement signed', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_booking_agreement_status WHERE booking_agreement_status = 'Signed');
+--INSERT INTO ls_booking_agreement_status (booking_agreement_status, `desc`, created_on, status)
+--SELECT 'Registered', 'Agreement registered', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_booking_agreement_status WHERE booking_agreement_status = 'Registered');
+--
+---- Default Possession Statuses
+--INSERT INTO ls_booking_possession_status (possession_status, `desc`, created_on, status)
+--SELECT 'Pending', 'Possession pending', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_booking_possession_status WHERE possession_status = 'Pending');
+--INSERT INTO ls_booking_possession_status (possession_status, `desc`, created_on, status)
+--SELECT 'Scheduled', 'Possession scheduled', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_booking_possession_status WHERE possession_status = 'Scheduled');
+--INSERT INTO ls_booking_possession_status (possession_status, `desc`, created_on, status)
+--SELECT 'Completed', 'Possession completed', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_booking_possession_status WHERE possession_status = 'Completed');
+--
+---- Default User Designations
+--INSERT INTO ls_user_designations (designation_name, `desc`, created_on, status)
+--SELECT 'Sales Executive', 'Sales team member', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_user_designations WHERE designation_name = 'Sales Executive');
+--INSERT INTO ls_user_designations (designation_name, `desc`, created_on, status)
+--SELECT 'Sales Manager', 'Sales team manager', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_user_designations WHERE designation_name = 'Sales Manager');
+--INSERT INTO ls_user_designations (designation_name, `desc`, created_on, status)
+--SELECT 'Team Lead', 'Team leader', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_user_designations WHERE designation_name = 'Team Lead');
+--INSERT INTO ls_user_designations (designation_name, `desc`, created_on, status)
+--SELECT 'Admin', 'Administrator', NOW(), 1 WHERE NOT EXISTS (SELECT 1 FROM ls_user_designations WHERE designation_name = 'Admin');
